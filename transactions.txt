@@ -1,0 +1,7 @@
+bc43f867-8583-4dbe-afc6-52b26b67e35f|8db315d3-8145-4d20-81cf-aad8b760ac5f|2026-07-31|09:00|debit|199.0|UPI|Subscription|Music app renewal|
+0faa609f-6bc8-4090-ba09-f883a5309770|8db315d3-8145-4d20-81cf-aad8b760ac5f|2026-07-30|12:00|debit|2400.0|Card|Bills|Electricity bill|
+4773275b-aa1b-474d-b62e-5a623a14df8c|8db315d3-8145-4d20-81cf-aad8b760ac5f|2026-07-29|20:00|debit|899.0|Card|Entertainment|Movie tickets|
+898ec05d-b067-4ee6-ba86-6d0ed765351e|8db315d3-8145-4d20-81cf-aad8b760ac5f|2026-07-28|18:30|debit|300.0|UPI|Travel|Auto fare|
+e6c8cee0-6171-419a-a838-72c188f4846d|8db315d3-8145-4d20-81cf-aad8b760ac5f|2026-07-27|10:05|debit|1200.0|Card|Shopping|Groceries|
+e297d516-39b1-457d-8e69-13127432176a|8db315d3-8145-4d20-81cf-aad8b760ac5f|2026-07-26|13:40|debit|650.0|UPI|Food|Lunch with friends|
+4acf7f61-5759-461c-8da5-b48880634e1b|8db315d3-8145-4d20-81cf-aad8b760ac5f|2026-07-25|09:15|credit|45000.0|Bank Transfer|Salary|Monthly salary credited|
