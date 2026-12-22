@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add - TransactionMate</title>
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<aside class="sidebar">
+<div class="brand"><img src="assets/logo.svg" alt=""> TransactionMate</div>
+<nav><a href="home.html">Dashboard</a><a href="transactions.html">Transactions</a><a href="add-transaction.html" class="active">Add</a><a href="account.html">Account</a></nav>
+<div class="chip">
+<span class="avatar" id="chipAvatar">U</span>
+<span class="chip-text"><strong id="chipName"></strong><small id="chipEmail"></small></span>
+<button type="button" class="icon-btn" onclick="logout()">Logout</button>
+</div>
+</aside>
+<main class="content">
+<h1>Add</h1>
+<section class="card">
+<h2>Receipt (optional)</h2>
+<div id="receiptEmpty" class="row">
+<label class="btn ghost">Take photo<input id="receiptCamera" type="file" accept="image/*" capture="environment" hidden></label>
+<label class="btn ghost">Upload image<input id="receiptUpload" type="file" accept="image/*" hidden></label>
+</div>
+<div id="receiptPreviewWrap" style="display:none">
+<img id="receiptPreview" alt="Receipt preview">
+<div class="row"><button type="button" class="btn" id="scanBtn" onclick="scanReceipt()">Scan &amp; auto-fill</button>
+<button type="button" class="btn ghost" onclick="removeReceipt()">Remove</button></div>
+</div>
+<p id="scanStatus" class="muted"></p>
+</section>
+<section class="card">
+<div id="formError" class="error"></div>
+<form id="txForm" onsubmit="handleAddTransaction(event)">
+<label for="type">Type</label><select id="type"><option value="debit">Debit (money out)</option><option value="credit">Credit (money in)</option></select>
+<label for="amount">Amount (₹)</label>
+<input id="amount" type="number" required min="0.01" step="0.01">
+<label for="date">Date</label>
+<input id="date" type="date" required>
+<label for="time">Time</label>
+<input id="time" type="time" required>
+<label for="source">Source</label><select id="source"><option>UPI</option><option>Card</option><option>Cash</option><option>Bank Transfer</option><option>Other</option></select>
+<label for="category">Category</label><select id="category"><option>Food</option><option>Travel</option><option>Shopping</option><option>Bills</option><option>Entertainment</option><option>Subscription</option><option>Salary</option><option>Other</option></select>
+<label for="note">Note</label>
+<input id="note" type="text" maxlength="200">
+<button class="btn" type="submit">Save transaction</button>
+</form>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/add-transaction.js"></script>
+</body>
+</html>

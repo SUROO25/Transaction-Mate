@@ -6,7 +6,7 @@ import com.transactionmate.model.User;
 import com.transactionmate.store.DataStore;
 import com.transactionmate.util.HttpUtil;
 import com.transactionmate.util.JsonUtil;
-import com.transactionmate.util.JwtUtil;
+import com.transactionmate.util.PasswordUtil;
 
 import java.io.IOException;
 import java.util.Map;
@@ -49,11 +49,19 @@ public class AuthHandler implements HttpHandler {
             HttpUtil.sendError(exchange, 400, "Name, email and password are required");
             return;
         }
+        if (password.length() < 6) {
+            HttpUtil.sendError(exchange, 400, "Password should be at least 6 characters");
+            return;
+        }
+        if (name.length() > 100 || !email.matches("[^@\\s|<>\"']+@[^@\\s|<>\"']+\\.[^@\\s|<>\"']+")) {
+            HttpUtil.sendError(exchange, 400, "Enter a valid name and email");
+            return;
+        }
         if (store.findByEmail(email) != null) {
             HttpUtil.sendError(exchange, 409, "An account with this email already exists");
             return;
         }
-        User user = store.createUser(name, email, password, "local");
+        User user = store.createUser(name, email, PasswordUtil.hash(password), "local");
         String token = store.createSession(user.id);
         HttpUtil.sendJson(exchange, 201, "{" + JsonUtil.str("token", token) + "," + JsonUtil.raw("user", user.toJson()) + "}");
     }
@@ -64,7 +72,7 @@ public class AuthHandler implements HttpHandler {
         String password = body.getOrDefault("password", "");
 
         User user = store.findByEmail(email);
-        if (user == null || !"local".equals(user.provider) || !user.password.equals(password)) {
+        if (user == null || !"local".equals(user.provider) || !PasswordUtil.matches(password, user.password)) {
             HttpUtil.sendError(exchange, 401, "Invalid email or password");
             return;
         }
@@ -72,33 +80,9 @@ public class AuthHandler implements HttpHandler {
         HttpUtil.sendJson(exchange, 200, "{" + JsonUtil.str("token", token) + "," + JsonUtil.raw("user", user.toJson()) + "}");
     }
 
+    /** Disabled: a Google token must have its signature verified before it can be trusted. */
     private void handleGoogleAuth(HttpExchange exchange) throws IOException {
-        Map<String, String> body = JsonUtil.parseFlatObject(HttpUtil.readBody(exchange));
-        String credential = body.get("credential");
-        if (credential == null || credential.isBlank()) {
-            HttpUtil.sendError(exchange, 400, "Missing Google credential token");
-            return;
-        }
-        Map<String, String> payload;
-        try {
-            payload = JwtUtil.decodePayload(credential);
-        } catch (Exception e) {
-            HttpUtil.sendError(exchange, 400, "Invalid Google credential token");
-            return;
-        }
-        String email = payload.getOrDefault("email", "");
-        String name = payload.getOrDefault("name", email.isEmpty() ? "Google User" : email);
-        if (email.isEmpty()) {
-            HttpUtil.sendError(exchange, 400, "Google token did not contain an email address");
-            return;
-        }
-
-        User user = store.findByEmail(email);
-        if (user == null) {
-            user = store.createUser(name, email, "", "google");
-        }
-        String token = store.createSession(user.id);
-        HttpUtil.sendJson(exchange, 200, "{" + JsonUtil.str("token", token) + "," + JsonUtil.raw("user", user.toJson()) + "}");
+        HttpUtil.sendError(exchange, 503, "Google sign-in is not set up");
     }
 
     private void handleMe(HttpExchange exchange) throws IOException {

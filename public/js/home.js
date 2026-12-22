@@ -31,7 +31,7 @@ function renderCategoryBars(byCategory) {
   container.innerHTML = entries
     .map(([cat, amt]) => `
       <div class="bar-row">
-        <div class="bar-label">${cat}</div>
+        <div class="bar-label">${escapeHtml(cat)}</div>
         <div class="bar-track"><div class="bar-fill" style="width:${(amt / max) * 100}%"></div></div>
         <div class="bar-value">${formatCurrency(amt)}</div>
       </div>
@@ -50,8 +50,8 @@ function renderRecentTransactions(list) {
       (t) => `
       <tr>
         <td>${t.date}<br><span style="color:var(--muted);font-size:11.5px">${t.time}</span></td>
-        <td><span class="cat-tag">${t.category}</span></td>
-        <td>${t.source}</td>
+        <td><span class="cat-tag">${escapeHtml(t.category)}</span></td>
+        <td>${escapeHtml(t.source)}</td>
         <td><span class="pill ${t.type}">${t.type}</span></td>
         <td class="amount ${t.type}">${t.type === "credit" ? "+" : "-"} ${formatCurrency(t.amount)}</td>
       </tr>

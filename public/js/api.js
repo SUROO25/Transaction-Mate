@@ -41,7 +41,7 @@ async function apiFetch(path, options = {}) {
 
   const res = await fetch(API_BASE + path, { ...options, headers });
 
-  if (res.status === 401) {
+  if (res.status === 401 && token) {
     clearSession();
     window.location.href = "login.html";
     throw new Error("Not authenticated");
@@ -52,6 +52,10 @@ async function apiFetch(path, options = {}) {
     throw new Error(data.error || "Something went wrong");
   }
   return data;
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
 function formatCurrency(amount) {

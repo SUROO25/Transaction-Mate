@@ -6,7 +6,7 @@ public class User {
     public String id;
     public String name;
     public String email;
-    public String password; // stored in plain text to keep the project dependency-free (no external hashing library required)
+    public String password; // salted hash, see PasswordUtil
     public String provider; // "local" or "google"
     public String avatarInitial;
 
@@ -34,7 +34,7 @@ public class User {
     }
 
     private static String esc(String s) {
-        return s == null ? "" : s.replace("|", " ");
+        return s == null ? "" : s.replace("|", " ").replace("\n", " ").replace("\r", " ");
     }
 
     public static User fromCsvLine(String line) {

@@ -42,9 +42,9 @@ function renderTable(list) {
       (t) => `
       <tr>
         <td>${t.date}<br><span style="color:var(--muted);font-size:11.5px">${t.time}</span></td>
-        <td><span class="cat-tag">${t.category}</span></td>
-        <td>${t.source}</td>
-        <td>${t.note ? t.note : "&mdash;"}</td>
+        <td><span class="cat-tag">${escapeHtml(t.category)}</span></td>
+        <td>${escapeHtml(t.source)}</td>
+        <td>${t.note ? escapeHtml(t.note) : "&mdash;"}</td>
         <td>${t.hasReceipt ? `<img src="${t.receiptImage}" class="receipt-thumb-sm" onclick="viewReceipt('${t.id}')" alt="receipt" />` : "&mdash;"}</td>
         <td><span class="pill ${t.type}">${t.type}</span></td>
         <td class="amount ${t.type}">${t.type === "credit" ? "+" : "-"} ${formatCurrency(t.amount)}</td>

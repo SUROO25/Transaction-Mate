@@ -1,0 +1,46 @@
+:root { --bg:#f4f6f5; --card:#fff; --ink:#17211b; --muted:#66736b; --line:#dfe5e1; --brand:#166534; --red:#b91c1c; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; display: flex; min-height: 100vh; }
+a { color: var(--brand); }
+h1 { font-size: 1.6rem; margin-bottom: 16px; } h2 { font-size: 1.05rem; margin-bottom: 12px; }
+.brand { display: flex; gap: 8px; align-items: center; font-weight: 700; margin-bottom: 18px; } .brand img { width: 32px; }
+.sidebar { width: 230px; background: var(--card); border-right: 1px solid var(--line); padding: 20px; display: flex; flex-direction: column; flex-shrink: 0; }
+nav { display: flex; flex-direction: column; gap: 4px; }
+nav a { text-decoration: none; color: var(--ink); padding: 9px 12px; border-radius: 8px; }
+nav a.active, nav a:hover { background: #e3f1e7; color: var(--brand); }
+.chip { margin-top: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.chip-text { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; flex: 1; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--brand); color: #fff; display: inline-grid; place-items: center; font-weight: 700; }
+.avatar.big { width: 64px; height: 64px; font-size: 1.6rem; }
+.content { flex: 1; padding: 24px; min-width: 0; max-width: 1100px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.stats .card { display: flex; flex-direction: column; } .stats b { font-size: 1.5rem; }
+.muted, small { color: var(--muted); }
+.table-wrap { overflow-x: auto; } table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.credit { color: var(--brand); } .debit { color: var(--red); } .amount { font-weight: 700; }
+.pill, .cat-tag { padding: 2px 9px; border-radius: 20px; background: #eef2ef; font-size: .82rem; }
+.bar-row { display: grid; grid-template-columns: 110px 1fr auto; gap: 10px; align-items: center; margin-bottom: 8px; }
+.bar-track { background: #eef2ef; border-radius: 8px; height: 10px; } .bar-fill { background: var(--brand); height: 100%; border-radius: 8px; }
+label { display: block; font-weight: 600; margin: 10px 0 4px; }
+input, select { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: #fff; }
+.btn { display: inline-block; background: var(--brand); color: #fff; border: 1px solid var(--brand); border-radius: 8px; padding: 10px 18px; font: inherit; font-weight: 600; cursor: pointer; margin-top: 14px; text-align: center; }
+.btn.ghost { background: #fff; color: var(--brand); }
+.icon-btn { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 9px; cursor: pointer; }
+.row, .filters { display: flex; gap: 10px; flex-wrap: wrap; } .filters { margin-bottom: 14px; } .filters input { flex: 1; min-width: 180px; } .filters select { width: auto; }
+#receiptPreview { max-width: 100%; max-height: 260px; border-radius: 8px; }
+.receipt-thumb-sm { width: 36px; height: 36px; object-fit: cover; border-radius: 6px; cursor: pointer; }
+.empty-state { color: var(--muted); text-align: center; padding: 18px; }
+.error { display: none; background: #fdecec; color: var(--red); padding: 10px; border-radius: 8px; margin-bottom: 8px; } .error.show { display: block; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity .2s; } .toast.show { opacity: 1; }
+.profile { text-align: center; max-width: 420px; }
+body.auth { align-items: center; justify-content: center; padding: 16px; }
+.auth-card { width: 100%; max-width: 380px; } .auth-card .btn { width: 100%; } .auth-card p { margin-top: 14px; }
+@media (max-width: 760px) {
+  body:not(.auth) { flex-direction: column; }
+  .sidebar { width: 100%; border-right: 0; border-bottom: 1px solid var(--line); padding: 12px 16px; }
+  .brand { margin-bottom: 10px; } .sidebar nav { flex-direction: row; flex-wrap: wrap; }
+  .chip { margin-top: 10px; }
+  .content { padding: 16px; }
+}

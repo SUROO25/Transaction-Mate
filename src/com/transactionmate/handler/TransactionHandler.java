@@ -81,6 +81,14 @@ public class TransactionHandler implements HttpHandler {
             HttpUtil.sendError(exchange, 400, "date, time, a valid amount, and type (credit/debit) are required");
             return;
         }
+        if (!date.matches("\\d{4}-\\d{2}-\\d{2}") || !time.matches("\\d{2}:\\d{2}")) {
+            HttpUtil.sendError(exchange, 400, "Enter a valid date and time");
+            return;
+        }
+        if (!receiptImage.isEmpty() && !receiptImage.matches("data:image/[a-z+.-]+;base64,[A-Za-z0-9+/=]+")) {
+            HttpUtil.sendError(exchange, 400, "Receipt must be an image");
+            return;
+        }
         double amount;
         try {
             amount = Double.parseDouble(amountStr);
@@ -88,7 +96,7 @@ public class TransactionHandler implements HttpHandler {
             HttpUtil.sendError(exchange, 400, "Amount must be a number");
             return;
         }
-        if (amount <= 0) {
+        if (!Double.isFinite(amount) || amount <= 0) {
             HttpUtil.sendError(exchange, 400, "Amount must be greater than zero");
             return;
         }

@@ -3,7 +3,8 @@ renderUserChip();
 
 function prefillNow() {
   const now = new Date();
-  const dateStr = now.toISOString().slice(0, 10);
+  // local date, not UTC
+  const dateStr = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   const timeStr = now.toTimeString().slice(0, 5);
   document.getElementById("date").value = dateStr;
   document.getElementById("time").value = timeStr;
@@ -18,13 +19,28 @@ function handleReceiptFile(file) {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = () => {
-    receiptDataUrl = reader.result;
+    const image = new Image();
+    image.onload = () => {
+      // shrink large phone photos so the upload stays small
+      const scale = Math.min(1, 1600 / Math.max(image.width, image.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(image.width * scale);
+      canvas.height = Math.round(image.height * scale);
+      canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+      showReceipt(canvas.toDataURL("image/jpeg", 0.8));
+    };
+    image.onerror = () => showToast("That file is not a readable image");
+    image.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function showReceipt(dataUrl) {
+    receiptDataUrl = dataUrl;
     document.getElementById("receiptPreview").src = receiptDataUrl;
     document.getElementById("receiptEmpty").style.display = "none";
     document.getElementById("receiptPreviewWrap").style.display = "block";
     document.getElementById("scanStatus").textContent = "Ready to scan.";
-  };
-  reader.readAsDataURL(file);
 }
 
 document.getElementById("receiptCamera").addEventListener("change", (e) => handleReceiptFile(e.target.files[0]));

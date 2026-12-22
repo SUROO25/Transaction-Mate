@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transactions - TransactionMate</title>
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<aside class="sidebar">
+<div class="brand"><img src="assets/logo.svg" alt=""> TransactionMate</div>
+<nav><a href="home.html">Dashboard</a><a href="transactions.html" class="active">Transactions</a><a href="add-transaction.html">Add</a><a href="account.html">Account</a></nav>
+<div class="chip">
+<span class="avatar" id="chipAvatar">U</span>
+<span class="chip-text"><strong id="chipName"></strong><small id="chipEmail"></small></span>
+<button type="button" class="icon-btn" onclick="logout()">Logout</button>
+</div>
+</aside>
+<main class="content">
+<h1>Transactions</h1>
+<div class="filters">
+<input id="searchBox" type="search" placeholder="Search category, source or note" aria-label="Search">
+<select id="typeFilter" aria-label="Type"><option value="all">All</option><option value="credit">Credit</option><option value="debit">Debit</option></select>
+</div>
+<section class="card"><div class="table-wrap"><table>
+<thead><tr><th>Date</th><th>Category</th><th>Source</th><th>Note</th><th>Receipt</th><th>Type</th><th>Amount</th><th></th></tr></thead>
+<tbody id="txBody"></tbody></table></div></section>
+</main>
+<script src="js/api.js"></script>
+<script src="js/transactions.js"></script>
+</body>
+</html>

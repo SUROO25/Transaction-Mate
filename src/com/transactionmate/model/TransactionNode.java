@@ -58,7 +58,7 @@ public class TransactionNode {
     }
 
     private static String esc(String s) {
-        return s == null ? "" : s.replace("|", " ");
+        return s == null ? "" : s.replace("|", " ").replace("\n", " ").replace("\r", " ");
     }
 
     public static TransactionNode fromCsvLine(String line) {
